@@ -2,53 +2,7 @@
 
 import { useState } from "react";
 
-interface AgendaItem {
-  timeStamp: string;
-  segment: string;
-  duration: string;
-  type: "intro" | "content" | "demo" | "poll" | "qa" | "cta";
-}
-
-interface Slide {
-  slideNumber: number;
-  title: string;
-  bulletPoints: string[];
-  speakerNotes: string;
-  visualSuggestion: string;
-}
-
-interface Poll {
-  question: string;
-  options: string[];
-  timing: string;
-  purpose: string;
-}
-
-interface QAItem {
-  question: string;
-  answer: string;
-  difficulty: "easy" | "hard";
-}
-
-interface PromoCopy {
-  emailSubject: string;
-  emailBody: string;
-  socialPost: string;
-  linkedinAd: string;
-}
-
-interface WebinarPackage {
-  webinarTitle: string;
-  tagline: string;
-  agenda: AgendaItem[];
-  slides: Slide[];
-  polls: Poll[];
-  qaPrep: QAItem[];
-  openingHook: string;
-  closingCTA: string;
-  promotionalCopy: PromoCopy;
-  technicalChecklist: string[];
-}
+import type { WebinarPackage } from "./webinar";
 
 const segmentColors: Record<string, string> = {
   intro: "bg-blue-500",

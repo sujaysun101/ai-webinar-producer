@@ -4,7 +4,7 @@ import unittest
 from api.service import is_ready, validate_run_of_show
 
 
-class TestCastForgeApi(unittest.TestCase):
+class TestMatineeApi(unittest.TestCase):
     def test_valid_schedule_passes_without_overlaps(self) -> None:
         res = validate_run_of_show([
             {"title": "Intro", "start_min": 0, "end_min": 5},
@@ -31,17 +31,17 @@ class TestCastForgeApi(unittest.TestCase):
             validate_run_of_show([{"title": "Bad", "start_min": 10, "end_min": 5}])
 
     def test_readiness_fails_closed(self) -> None:
-        old = os.environ.pop("CASTFORGE_JWT_SECRET", None)
+        old = os.environ.pop("MATINEE_JWT_SECRET", None)
         try:
             ok, _ = is_ready()
             self.assertFalse(ok)
-            os.environ["CASTFORGE_JWT_SECRET"] = "c" * 32
+            os.environ["MATINEE_JWT_SECRET"] = "c" * 32
             self.assertTrue(is_ready()[0])
         finally:
             if old is None:
-                os.environ.pop("CASTFORGE_JWT_SECRET", None)
+                os.environ.pop("MATINEE_JWT_SECRET", None)
             else:
-                os.environ["CASTFORGE_JWT_SECRET"] = old
+                os.environ["MATINEE_JWT_SECRET"] = old
 
 
 if __name__ == "__main__":

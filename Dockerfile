@@ -6,4 +6,4 @@ COPY api ./api
 COPY tools ./tools
 USER appuser
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD python -c "import api.service" || exit 1
-CMD ["python", "-c", "import api.service; print('castforge-api ready')"]
+CMD ["python", "-c", "import api.service; print('matinee-api ready')"]

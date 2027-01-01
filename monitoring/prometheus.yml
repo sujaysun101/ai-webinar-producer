@@ -2,6 +2,6 @@ global:
   scrape_interval: 15s
 
 scrape_configs:
-  - job_name: castforge-api
+  - job_name: matinee-api
     static_configs:
       - targets: ["api:8094"]

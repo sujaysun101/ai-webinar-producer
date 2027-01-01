@@ -1,4 +1,4 @@
-"""CastForge (formerly ai-webinar-producer) non-TS Python run-of-show API helpers."""
+"""Matinee (formerly ai-webinar-producer) non-TS Python run-of-show API helpers."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def validate_run_of_show(segments: list[dict[str, Any]]) -> ScheduleValidationRe
 
 
 def is_ready() -> tuple[bool, str]:
-    key = os.environ.get("CASTFORGE_JWT_SECRET", "").strip()
+    key = os.environ.get("MATINEE_JWT_SECRET", "").strip()
     if len(key) < 32:
-        return False, "CASTFORGE_JWT_SECRET must be at least 32 characters"
+        return False, "MATINEE_JWT_SECRET must be at least 32 characters"
     return True, "ready"

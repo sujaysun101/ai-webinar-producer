@@ -1,4 +1,4 @@
-"""CastForge (formerly ai-webinar-producer) webinar engagement analytics & safe exports."""
+"""Matinee (formerly ai-webinar-producer) webinar engagement analytics & safe exports."""
 
 from __future__ import annotations
 

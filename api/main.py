@@ -1,4 +1,4 @@
-"""CastForge (formerly ai-webinar-producer) pure-stdlib HTTP server.
+"""Matinee (formerly ai-webinar-producer) pure-stdlib HTTP server.
 
 Exposes:
 - GET  /health
@@ -46,7 +46,7 @@ def render_studio_html() -> str:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>CastForge — Webinar Run-of-Show Studio</title>
+  <title>Matinee — Webinar Run-of-Show Studio</title>
   <style>
     body { font-family: ui-sans-serif, system-ui, sans-serif; background: #f8f7f4; color: #1a1a1a; margin: 0; }
     header { padding: 1rem 2rem; background: #fff; border-bottom: 1px solid #e5e2dc; display: flex; justify-content: space-between; }
@@ -58,7 +58,7 @@ def render_studio_html() -> str:
   </style>
 </head>
 <body>
-  <header><strong>CastForge</strong><span style="color:#666">Python API &middot; Run-of-Show Validator</span></header>
+  <header><strong>Matinee</strong><span style="color:#666">Python API &middot; Run-of-Show Validator</span></header>
   <main>
     <section class="card">
       <h1>Validate Webinar Run-of-Show</h1>
@@ -112,13 +112,13 @@ def handle_schedule_payload(payload: dict[str, Any]) -> tuple[int, dict[str, Any
 
 def render_prometheus_metrics() -> str:
     return (
-        "# HELP castforge_schedules_validated_total Total webinar schedules validated\n"
-        "# TYPE castforge_schedules_validated_total counter\n"
-        f"castforge_schedules_validated_total {_get_validated()}\n"
+        "# HELP matinee_schedules_validated_total Total webinar schedules validated\n"
+        "# TYPE matinee_schedules_validated_total counter\n"
+        f"matinee_schedules_validated_total {_get_validated()}\n"
     )
 
 
-class CastForgeHandler(BaseHTTPRequestHandler):
+class MatineeHandler(BaseHTTPRequestHandler):
     def _send(self, status: int, body: bytes, content_type: str) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -141,7 +141,7 @@ class CastForgeHandler(BaseHTTPRequestHandler):
             self._send(200, render_studio_html().encode("utf-8"), "text/html; charset=utf-8")
             return
         if self.path == "/health":
-            self._send_json(200, {"status": "ok", "service": "castforge-api"})
+            self._send_json(200, {"status": "ok", "service": "matinee-api"})
             return
         if self.path == "/ready":
             ok, reason = is_ready()
@@ -174,7 +174,7 @@ class CastForgeHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     port = int(os.environ.get("PORT", "8094"))
-    server = ThreadingHTTPServer(("0.0.0.0", port), CastForgeHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), MatineeHandler)
     server.serve_forever()
 
 

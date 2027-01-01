@@ -2,13 +2,13 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-castforge}
+      POSTGRES_USER: ${POSTGRES_USER:-matinee}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: ${POSTGRES_DB:-castforge}
+      POSTGRES_DB: ${POSTGRES_DB:-matinee}
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-castforge}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-matinee}"]
       interval: 10s
       timeout: 5s
       retries: 5

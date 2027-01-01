@@ -3,7 +3,7 @@ import unittest
 from api.main import handle_schedule_payload, render_prometheus_metrics, render_studio_html
 
 
-class TestCastForgeHttpServer(unittest.TestCase):
+class TestMatineeHttpServer(unittest.TestCase):
     def test_schedule_handler_valid_and_overlap(self) -> None:
         code, body = handle_schedule_payload({
             "segments": [
@@ -29,8 +29,8 @@ class TestCastForgeHttpServer(unittest.TestCase):
         self.assertEqual(handle_schedule_payload({"segments": [{"title": "", "start_min": 0, "end_min": 5}]})[0], 422)
 
     def test_metrics_and_studio_html_render(self) -> None:
-        self.assertIn("castforge_schedules_validated_total", render_prometheus_metrics())
-        self.assertIn("CastForge", render_studio_html())
+        self.assertIn("matinee_schedules_validated_total", render_prometheus_metrics())
+        self.assertIn("Matinee", render_studio_html())
 
 
 if __name__ == "__main__":
